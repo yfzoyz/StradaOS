@@ -208,7 +208,7 @@ public class Main extends Activity {
         prefs = getSharedPreferences("launcher", MODE_PRIVATE);
         I18n.init(this, prefs);
         Mirage.init(this, prefs);
-        Trial.refresh(this, false);              // 2.51: interruptor de la prueba de temas (prueba.json)
+        // Fork yfzoyz: sin configuración remota de prueba (prueba.json); todos los temas son gratis.
         if (Trial.theme(this) != null) h.postDelayed(trialTick, 15000);
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
