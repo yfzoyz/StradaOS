@@ -3557,7 +3557,7 @@ public class Main extends Activity {
         }
         // fondo decorativo mientras no hay GPS; encima, el mapa en vivo (Faro: sin dibujo de relleno, el área queda limpia)
         if (!(premium && Prem.faroFam())) card.addView(new MapView(this, s, crT ? 0 : 20 * s), new FrameLayout.LayoutParams(-1, -1));
-        if (!prefs.getBoolean("map_live", true)) { liveMap = null; seedLastLocation(); if (crT) return; buildAaCardRest(card); startCenterPager(); return; }
+        if (!prefs.getBoolean("map_live", SDK >= 21)) { liveMap = null; seedLastLocation(); if (crT) return; buildAaCardRest(card); startCenterPager(); return; }
         liveMap = new LiveMapView(this, s, crT ? 0 : 20 * s);
         liveMap.soft = crT && SDK >= 21;
         card.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
@@ -3667,7 +3667,7 @@ public class Main extends Activity {
         goBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { openNavSearch(); }
         });
-        if (!prefs.getBoolean("map_live", true) || !"internal".equals(prefs.getString("nav_app", null))) goBtn.setVisibility(View.GONE);
+        if (!prefs.getBoolean("map_live", SDK >= 21) || !"internal".equals(prefs.getString("nav_app", null))) goBtn.setVisibility(View.GONE);
         navSearchBtn = goBtn;
         mapTagBox = topRow;
         // Mirage Glass: la ventana es angosta; arriba solo «Ir a…» (con la navegación integrada) y sin la etiqueta del GPS
@@ -4379,7 +4379,7 @@ public class Main extends Activity {
         if (mapTagTv == null) return;
         boolean live = lastFix > 0;
         int st = gpsState();
-        if (!prefs.getBoolean("map_live", true)) mapTagTv.setText(I18n.t("Mapa en vivo apagado"));
+        if (!prefs.getBoolean("map_live", SDK >= 21)) mapTagTv.setText(I18n.t("Mapa en vivo apagado"));
         else if (!live && st == 1) mapTagTv.setText(I18n.t("Sin permiso de ubicación · toca aquí"));
         else if (!live && st == 2) mapTagTv.setText(I18n.t("Ubicación apagada · toca aquí"));
         else if (liveMap == null || !liveMap.hasFix())
@@ -4395,7 +4395,7 @@ public class Main extends Activity {
         boolean mph = useMph();
         Nav.Step st = Nav.currentStep();
         if (topNavPill != null) {
-            boolean showPill = r != null && (!showMap || !prefs.getBoolean("map_live", true));
+            boolean showPill = r != null && (!showMap || !prefs.getBoolean("map_live", SDK >= 21));
             topNavPill.setVisibility(showPill ? View.VISIBLE : View.GONE);
             if (showPill) {
                 if (topNavIc != null) topNavIc.setIcon(st != null ? st.icon : 0);
@@ -13152,7 +13152,7 @@ public class Main extends Activity {
         Nav.Place p = Nav.savedPlace(this, key);
         if (p == null) {
             toast("Configura «" + label + "» primero en Navegación");
-            if (prefs.getBoolean("map_live", true)) openNavSearch();
+            if (prefs.getBoolean("map_live", SDK >= 21)) openNavSearch();
             return;
         }
         startInternalNav(p);
@@ -13364,7 +13364,7 @@ public class Main extends Activity {
     /** App de navegación elegida; si se elige integrada en el mapa, abre búsqueda/menú interno. */
     private void openNavApp() {
         String navPref = prefs.getString("nav_app", null);
-        if (prefs.getBoolean("map_live", true) && "internal".equals(navPref)) {
+        if (prefs.getBoolean("map_live", SDK >= 21) && "internal".equals(navPref)) {
             if (Nav.active != null) openNavMenu();
             else openNavSearch();
             return;
@@ -13386,7 +13386,7 @@ public class Main extends Activity {
     }
 
     private void openNavSearch(final boolean insertActive) {
-        if (!prefs.getBoolean("map_live", true)) { toast("Activa el mapa en vivo en Ajustes → Mapa y clima"); return; }
+        if (!prefs.getBoolean("map_live", SDK >= 21)) { toast("Activa el mapa en vivo en Ajustes → Mapa y clima"); return; }
         final android.app.AlertDialog[] dref = new android.app.AlertDialog[1];
         final boolean[] addStopMode = {false};
         LinearLayout wrap = new LinearLayout(this);
@@ -15318,7 +15318,7 @@ public class Main extends Activity {
         public void run() {
             updateProgress();
             crTickObd();
-            h.postDelayed(this, 1000);
+            h.postDelayed(this, SDK < 21 ? 2000 : 1000);
         }
     };
 
@@ -17985,7 +17985,7 @@ public class Main extends Activity {
                 prefs.edit().putInt("map_car_pos", i).apply(); LiveMapView.carLow = i == 1;
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
-        toggle(ml, "Mapa en vivo", "Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando", prefs.getBoolean("map_live", true), new IntCb() { public void on(int i) {
+        toggle(ml, "Mapa en vivo", "Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando", prefs.getBoolean("map_live", SDK >= 21), new IntCb() { public void on(int i) {
             prefs.edit().putBoolean("map_live", i == 1).apply(); rebuild(); showSettings(settingsCat);
         }});
         row(nv, "App de navegación preferida", "Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)", autoLabel("nav_app", NAV_PKGS, "Toca para elegir"),
@@ -19646,7 +19646,7 @@ public class Main extends Activity {
 
     private void refreshStates() {
         if (navSearchBtn != null) {
-            boolean showGo = prefs.getBoolean("map_live", true) && "internal".equals(prefs.getString("nav_app", null));
+            boolean showGo = prefs.getBoolean("map_live", SDK >= 21) && "internal".equals(prefs.getString("nav_app", null));
             navSearchBtn.setVisibility(showGo ? View.VISIBLE : View.GONE);
         }
         if (aaBtnTv == null && cpSubTv == null) return;
