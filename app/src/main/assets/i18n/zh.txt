@@ -2518,3 +2518,4 @@ Se cortó la conexión con el cable USB	与 USB 线的连接已中断
 El escáner no contesta: revisa que esté encendido y cerca	诊断仪没有应答：请检查它是否已开机并在附近
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	无法连接诊断仪：请检查车机是否已连接到它的 Wi-Fi
 Se cortó la conexión con el escáner	与诊断仪的连接已中断
+Todos los temas son gratis en esta versión.	此版本所有主题均免费开放。

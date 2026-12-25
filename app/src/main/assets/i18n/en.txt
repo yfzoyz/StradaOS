@@ -2522,3 +2522,4 @@ Se cortó la conexión con el cable USB	The connection with the USB cable was lo
 El escáner no contesta: revisa que esté encendido y cerca	The scanner isn't answering: check that it's on and nearby
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Couldn't connect to the scanner: check that the unit is on its Wi-Fi network
 Se cortó la conexión con el escáner	The connection with the scanner was lost
+Todos los temas son gratis en esta versión.	All themes are free in this version.
