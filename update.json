@@ -1,6 +1,6 @@
 {
-  "version": "2.56.1",
-  "notes": "# StradaOS 2.56.1 (yfzoyz Fork)\n\n基于上游 lordnordic-debug/StradaOS 2.56.0 的自编译改版，GPL-3.0。\n\n- 所有主题全部免费开放，无需捐赠码、无试用广告。\n- 自更新指向 yfzoyz/StradaOS，不再提示上游版本。\n- 移除试用远程配置拉取（prueba.json）。\n- 备份导出排除 tomtom_key。\n- 使用 Fork 自己的签名密钥；与官方版签名不同，不能覆盖官方版安装，需先卸载官方版（设置可用备份恢复）。\n\nAll themes are free in this fork build. Updates come from yfzoyz/StradaOS.\nSigned with the fork's own key; uninstall the official build before installing.\n",
-  "url": "https://github.com/yfzoyz/StradaOS/releases/tag/v2.56.1",
-  "apk": "https://github.com/yfzoyz/StradaOS/releases/download/v2.56.1/StradaOS-2.56.1.apk"
+  "version": "2.56.2",
+  "notes": "# StradaOS 2.56.2 (yfzoyz Fork)\n\n老机器性能优化，针对 Android 4.4（API 19）/ 1GB RAM 车机：\n\n- Android 5 以下（SDK<21）实时地图默认关闭（保留装饰地图与车速表），避免老 GPU 绘制卡死；已在设置里手动开启的用户不受影响，仍可在「设置 → 地图与天气」打开。\n- 音乐进度刷新定时器在 SDK<21 时由 1 秒降为 2 秒，减少重绘。\n- 实时玻璃本就仅 Android 12+ 启用，老机器自动关闭；默认主题为简单主题 Aurora。\n- 其余与 2.56.1 相同：所有主题免费、自更新指向 yfzoyz/StradaOS、Fork 自有签名，可覆盖 2.56.1 安装，设置保留。\n\nPerformance defaults for old head units (Android 4.4 / 1 GB RAM): live map off by default below SDK 21, slower progress refresh. Same fork signing key as 2.56.1; installs over it keeping settings.\n",
+  "url": "https://github.com/yfzoyz/StradaOS/releases/tag/v2.56.2",
+  "apk": "https://github.com/yfzoyz/StradaOS/releases/download/v2.56.2/StradaOS-2.56.2.apk"
 }
